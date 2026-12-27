@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Taredial</title>
+  <meta name="description" content="How Taredial handles your conversions and recipes: runs locally in your browser, no uploads, localStorage only, and privacy-respecting analytics.">
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0">
+  <meta name="theme-color" content="#E3D8CB">
+  
+  <link rel="canonical" href="https://taredial.vercel.app/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Taredial">
+  <meta property="og:title" content="Privacy | Taredial">
+  <meta property="og:description" content="How Taredial handles your conversions and recipes: runs locally in your browser, no uploads, localStorage only, and privacy-respecting analytics.">
+  <meta property="og:url" content="https://taredial.vercel.app/privacy">
+  <meta property="og:image" content="https://taredial.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy | Taredial">
+  <meta name="twitter:description" content="How Taredial handles your conversions and recipes: runs locally in your browser, no uploads, localStorage only, and privacy-respecting analytics.">
+  <meta name="twitter:image" content="https://taredial.vercel.app/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/bitter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taredial","item":"https://taredial.vercel.app/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://taredial.vercel.app/privacy"}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <path d="M12 15h40l-4.5 11.5c-1.1 2.7-3.7 4.5-6.6 4.5H23.1c-2.9 0-5.5-1.8-6.6-4.5L12 15z" fill="#8E959B" stroke="#4B5258" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="10" y1="15" x2="54" y2="15" stroke="#4B5258" stroke-width="3" stroke-linecap="round"/>
+        <rect x="27" y="31" width="10" height="4" fill="#4B5258"/>
+        <rect x="13" y="34" width="38" height="23" rx="8" fill="#FBF8F3" stroke="#4B5258" stroke-width="2.5"/>
+        <circle cx="32" cy="45.5" r="8.5" fill="#FBF8F3" stroke="#4B5258" stroke-width="2"/>
+        <line x1="32" y1="45.5" x2="37.2" y2="40.3" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="32" cy="45.5" r="1.8" fill="#2B211C"/>
+      </svg>
+      <span>Taredial</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/">Converter</a><a href="/flour-cups-to-grams">Flour</a><a href="/butter-cups-to-grams">Butter</a><a href="/sugar-cups-to-grams">Sugar</a><a href="/australian-cups-to-grams">AU cups</a><a href="/recipe-scaler">Recipe scaler</a><a href="/grams-to-cups">Grams to cups</a></nav>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+  <ul class="mobile-nav-list"><li><a href="/">Converter</a></li><li><a href="/flour-cups-to-grams">Flour</a></li><li><a href="/butter-cups-to-grams">Butter</a></li><li><a href="/sugar-cups-to-grams">Sugar</a></li><li><a href="/australian-cups-to-grams">AU cups</a></li><li><a href="/recipe-scaler">Recipe scaler</a></li><li><a href="/grams-to-cups">Grams to cups</a></li><li><a href="/brown-sugar-cups-to-grams">Brown sugar</a></li><li><a href="/oats-cups-to-grams">Oats</a></li><li><a href="/about">About</a></li></ul>
+</nav>
+  <main id="main">
+    <section class="hero-bench"><div class="wrap"><div class="page-head"><h1>Privacy</h1><p class="lead">Taredial runs in your browser. Your conversions and pasted recipes are never uploaded to a server.</p></div></div></section>
+<section class="reading-band"><div class="wrap prose">
+  <h2>No recipe uploads</h2>
+  <p>Every conversion, recipe parse, scaling calculation, and print card is generated locally in your browser with JavaScript. Nothing you type or paste into Taredial is transmitted to a backend server.</p>
+  <h2>Browser storage (localStorage)</h2>
+  <p>Loading a page with its sample writes nothing to storage. Once you edit a conversion, change your preferred cup system, or save a recipe, Taredial stores that state locally in your browser under the key <code>taredial:v1</code> so it is ready on your next visit. You can clear saved items at any time using Delete or your browser’s site-data settings.</p>
+  <h2>Share links</h2>
+  <p>When you click Share link or Copy link, your conversion or recipe is encoded into the URL fragment (<code>#s=</code> or <code>#r=</code>). URL fragments stay in the browser and are not sent in HTTP requests. Opening someone else’s share link previews it for that visit without overwriting your own saved recipes.</p>
+  <h2>Analytics</h2>
+  <p>Taredial uses Vercel Web Analytics (<code>/_vercel/insights/script.js</code>) to count aggregate page views without third-party ad cookies or cross-site tracking. It does not read your pasted recipes, saved lists, or URL hash fragments.</p>
+  <div class="related-links"><a href="/">Open converter</a><a href="/about">About &amp; sources</a></div>
+</div></section>
+  </main>
+  <article id="print-card" class="print-card" aria-hidden="true"></article>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <ul class="footer-links">
+      <li><a href="/about">About</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/recipe-scaler">Recipe scaler</a></li>
+      <li><a href="/australian-cups-to-grams">Australian cups</a></li>
+    </ul>
+    <p class="footer-meta">Taredial — US customary, US legal, UK and Australian baking weights. Runs in your browser.</p>
+  </div>
+</footer>
+  <script defer src="/js/engine.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

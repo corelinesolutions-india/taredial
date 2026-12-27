@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Scaler: Scale a Recipe and Convert to Grams | Taredial</title>
+  <meta name="description" content="Paste a baking recipe, convert cups to grams across US, UK, and Australian systems, scale by factor, servings, or the weight of one ingredient you have.">
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0">
+  <meta name="theme-color" content="#E3D8CB">
+  
+  <link rel="canonical" href="https://taredial.vercel.app/recipe-scaler">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Taredial">
+  <meta property="og:title" content="Recipe Scaler: Scale a Recipe and Convert to Grams | Taredial">
+  <meta property="og:description" content="Paste a baking recipe, convert cups to grams across US, UK, and Australian systems, scale by factor, servings, or the weight of one ingredient you have.">
+  <meta property="og:url" content="https://taredial.vercel.app/recipe-scaler">
+  <meta property="og:image" content="https://taredial.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recipe Scaler: Scale a Recipe and Convert to Grams | Taredial">
+  <meta name="twitter:description" content="Paste a baking recipe, convert cups to grams across US, UK, and Australian systems, scale by factor, servings, or the weight of one ingredient you have.">
+  <meta name="twitter:image" content="https://taredial.vercel.app/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/bitter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Scale a recipe and convert it to grams | Taredial","url":"https://taredial.vercel.app/recipe-scaler","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste a baking recipe, convert cups to grams across US, UK, and Australian systems, scale by factor, servings, or the weight of one ingredient you have."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Taredial","item":"https://taredial.vercel.app/"},{"@type":"ListItem","position":2,"name":"Scale a recipe and convert it to grams","item":"https://taredial.vercel.app/recipe-scaler"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does “Scale to a weight I have” work?","acceptedAnswer":{"@type":"Answer","text":"Pick any weighed row in your recipe—such as 240 g of all-purpose flour—and type the grams you actually have, like 180 g. Taredial divides 180 by 240 to get 0.75× and scales every other ingredient by 0.75×."}},{"@type":"Question","name":"Why do baking powder and salt stay in teaspoons?","acceptedAnswer":{"@type":"Answer","text":"Small spoon amounts of leaveners and salt vary by grind and brand and are usually measured in spoons on home scales. Taredial scales their spoon amounts proportionally without inventing gram weights."}},{"@type":"Question","name":"Are my pasted recipes uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, scaling, saving, and share-link encoding run entirely in your browser. Saved recipes stay in your browser’s localStorage."}}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <path d="M12 15h40l-4.5 11.5c-1.1 2.7-3.7 4.5-6.6 4.5H23.1c-2.9 0-5.5-1.8-6.6-4.5L12 15z" fill="#8E959B" stroke="#4B5258" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="10" y1="15" x2="54" y2="15" stroke="#4B5258" stroke-width="3" stroke-linecap="round"/>
+        <rect x="27" y="31" width="10" height="4" fill="#4B5258"/>
+        <rect x="13" y="34" width="38" height="23" rx="8" fill="#FBF8F3" stroke="#4B5258" stroke-width="2.5"/>
+        <circle cx="32" cy="45.5" r="8.5" fill="#FBF8F3" stroke="#4B5258" stroke-width="2"/>
+        <line x1="32" y1="45.5" x2="37.2" y2="40.3" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="32" cy="45.5" r="1.8" fill="#2B211C"/>
+      </svg>
+      <span>Taredial</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/">Converter</a><a href="/flour-cups-to-grams">Flour</a><a href="/butter-cups-to-grams">Butter</a><a href="/sugar-cups-to-grams">Sugar</a><a href="/australian-cups-to-grams">AU cups</a><a href="/recipe-scaler" aria-current="page">Recipe scaler</a><a href="/grams-to-cups">Grams to cups</a></nav>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+  <ul class="mobile-nav-list"><li><a href="/">Converter</a></li><li><a href="/flour-cups-to-grams">Flour</a></li><li><a href="/butter-cups-to-grams">Butter</a></li><li><a href="/sugar-cups-to-grams">Sugar</a></li><li><a href="/australian-cups-to-grams">AU cups</a></li><li><a href="/recipe-scaler" aria-current="page">Recipe scaler</a></li><li><a href="/grams-to-cups">Grams to cups</a></li><li><a href="/brown-sugar-cups-to-grams">Brown sugar</a></li><li><a href="/oats-cups-to-grams">Oats</a></li><li><a href="/about">About</a></li></ul>
+</nav>
+  <main id="main">
+    <section class="hero-bench">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Scale a recipe and convert it to grams</h1>
+        <p class="lead">Paste your ingredient list, scale by factor, servings, or the grams of flour you have on hand, and print a single-page card.</p>
+      </div>
+      <div id="notice-bar" class="notice-bar" role="status" aria-live="polite"></div>
+      <div id="taredial-scaler" class="scaler-layout">
+        <div class="scaler-card">
+          <div class="slab-grid">
+            <div class="scale-top-row">
+              <span id="scaler-sample-tag" class="sample-tag">Sample</span>
+              <span id="factor-badge" class="factor-badge">Scaled 1×</span>
+            </div>
+            <div class="field-group">
+              <label for="recipe-title" class="field-label">Recipe name</label>
+              <input type="text" id="recipe-title" class="text-input" value="Plain vanilla cake (Sample)" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="recipe-paste" class="field-label">Paste or edit ingredients (one per line)</label>
+              <textarea id="recipe-paste" class="recipe-textarea" rows="6">2 cups all-purpose flour
+1 cup granulated sugar
+1/2 cup butter
+1 cup milk
+2 tsp baking powder
+1/2 tsp salt</textarea>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Cup system</span>
+              <div class="key-grid-2" role="group" aria-label="Cup measurement system">
+                <button type="button" class="seg-key" data-scaler-sys="us" aria-pressed="true">US 236.6 ml</button>
+                <button type="button" class="seg-key" data-scaler-sys="legal" aria-pressed="false">US legal 240 ml</button>
+                <button type="button" class="seg-key" data-scaler-sys="uk" aria-pressed="false">UK 250 ml</button>
+                <button type="button" class="seg-key" data-scaler-sys="au" aria-pressed="false">AU 250 ml</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Scale by factor</span>
+              <div class="key-row" role="group" aria-label="Scale factor presets">
+                <button type="button" class="chip-key" data-factor-chip="0.5" aria-pressed="false">½×</button>
+                <button type="button" class="chip-key" data-factor-chip="1" aria-pressed="true">1×</button>
+                <button type="button" class="chip-key" data-factor-chip="1.5" aria-pressed="false">1½×</button>
+                <button type="button" class="chip-key" data-factor-chip="2" aria-pressed="false">2×</button>
+                <button type="button" class="chip-key" data-factor-chip="3" aria-pressed="false">3×</button>
+              </div>
+              <label for="factor-input" class="sr-only">Custom scale factor</label>
+              <input type="text" id="factor-input" class="text-input" inputmode="decimal" value="1" placeholder="Custom factor (e.g. 0.75)">
+            </div>
+            <div class="scaler-mode-box">
+              <span class="field-label">Scale to a weight I have</span>
+              <div id="target-row-keys" class="key-row" role="group" aria-label="Pick ingredient to match"></div>
+              <label for="target-grams-input" class="field-label">Grams available</label>
+              <input type="text" id="target-grams-input" class="text-input" inputmode="decimal" placeholder="e.g. 180">
+            </div>
+            <div class="scaler-mode-box">
+              <span class="field-label">Scale by servings</span>
+              <div class="inline-pair">
+                <div>
+                  <label for="orig-servings" class="field-label">Original</label>
+                  <input type="text" id="orig-servings" class="text-input" inputmode="decimal" value="8">
+                </div>
+                <div>
+                  <label for="target-servings" class="field-label">Target</label>
+                  <input type="text" id="target-servings" class="text-input" inputmode="decimal" value="8">
+                </div>
+              </div>
+            </div>
+            <div class="scaler-mode-box">
+              <span class="field-label">Add an ingredient row</span>
+              <div class="listbox-wrap">
+                <button type="button" id="add-ing-btn" class="listbox-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="listbox-btn-text"><span class="listbox-swatch"></span><span class="listbox-label">All-purpose / plain flour</span></span>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="#2B211C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div id="add-ing-popup" class="listbox-popup" role="dialog" aria-label="Choose ingredient to add">
+                  <input type="text" id="add-ing-search" class="listbox-search" placeholder="Filter ingredients…" aria-label="Filter ingredients to add" autocomplete="off">
+                  <ul id="add-ing-options" class="listbox-options" role="listbox"></ul>
+                </div>
+              </div>
+              <div class="inline-pair">
+                <div>
+                  <label for="add-amount" class="field-label">Amount</label>
+                  <input type="text" id="add-amount" class="text-input" inputmode="decimal" value="1">
+                </div>
+                <div>
+                  <span class="field-label">Unit</span>
+                  <div class="key-row">
+                    <button type="button" class="seg-key" data-add-unit="cup" aria-pressed="true">Cup</button>
+                    <button type="button" class="seg-key" data-add-unit="tbsp" aria-pressed="false">Tbsp</button>
+                    <button type="button" class="seg-key" data-add-unit="g" aria-pressed="false">g</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" id="add-row-btn" class="btn-secondary">Add row to recipe</button>
+            </div>
+          </div>
+        </div>
+        <div class="scaler-card">
+          <div class="slab-grid">
+            <h2>Scaled weights</h2>
+            <div class="table-scroll">
+              <table class="fact-table">
+                <thead>
+                  <tr><th>Ingredient</th><th>Original</th><th>Scaled</th><th>Grams</th><th>Note</th></tr>
+                </thead>
+                <tbody id="scaler-tbody"></tbody>
+              </table>
+            </div>
+            <button type="button" id="primary-cta" class="btn-primary">Copy sample recipe</button>
+            <div class="secondary-row">
+              <button type="button" id="print-card-btn" class="btn-secondary">Print card</button>
+              <button type="button" id="share-btn" class="btn-secondary">Copy link</button>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Print card paper size</span>
+              <div class="key-row" role="group" aria-label="Print card paper size">
+                <button type="button" class="seg-key" data-page-size="letter" aria-pressed="true">US Letter</button>
+                <button type="button" class="seg-key" data-page-size="a4" aria-pressed="false">A4</button>
+              </div>
+            </div>
+            <div class="utility-row">
+              <button type="button" id="save-btn" class="util-link">Save recipe</button>
+              <button type="button" id="reset-btn" class="util-link">Reset to sample</button>
+            </div>
+            <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+            <p class="trust-note">Works in your browser. Recipes are not uploaded. No sign-up.</p>
+          </div>
+        </div>
+      </div>
+      <section id="saved-panel" class="saved-panel" aria-labelledby="saved-heading">
+    <div class="saved-panel-head">
+      <h2 id="saved-heading">Saved recipes and conversions</h2>
+      <button type="button" id="saved-undo" class="util-link" hidden>Undo delete</button>
+    </div>
+    <p id="saved-empty" class="saved-empty">Nothing saved yet. Use Save recipe to keep weights in this browser for your next bake.</p>
+    <ul id="saved-list" class="saved-list"></ul>
+  </section>
+    </div>
+  </section><section class="reading-band">
+    <div class="wrap">
+      <p class="aeo-answer">To scale a baking recipe and convert it to grams, multiply every ingredient by the same factor, then convert cup lines using your recipe’s cup system. If a cake calls for 240 g of flour and you have 180 g, the factor is 0.75×, scaling every other ingredient proportionally while keeping small spoon items in spoons.</p>
+      <div class="two">
+        <div class="prose">
+          <h2>How to use this converter</h2>
+          <ol><li>Paste one ingredient per line or add rows with the ingredient picker.</li><li>Choose your recipe’s cup system (US 236.6 ml, US legal 240 ml, UK 250 ml, or AU 250 ml).</li><li>Scale by a factor chip (½×, 1×, 1½×, 2×, 3×), by servings, or by typing the grams of one ingredient you have left.</li><li>Copy, save in your browser, share a link, or print a clean single-page kitchen card.</li></ol>
+        </div>
+        <div class="prose">
+          <h2>Why cup weights differ</h2>
+          <p>Small leaveners and seasonings like baking powder and salt stay in teaspoons and scale cleanly as spoon amounts rather than invented gram weights. Unrecognised lines are preserved as written and marked “Not converted” so nothing from your recipe is ever silently dropped.</p>
+        </div>
+      </div>
+      <h2>Cup weights across US, UK and Australian systems (1 cup)</h2>
+      <div class="table-scroll">
+        <table class="fact-table">
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>US customary 236.6 ml</th>
+              <th>US legal 240 ml</th>
+              <th>UK metric 250 ml</th>
+              <th>Australian 250 ml</th>
+            </tr>
+          </thead>
+          <tbody><tr>
+      <td>All-purpose / plain flour</td>
+      <td>120 g</td>
+      <td>122 g <span class="est-tag">(derived)</span></td>
+      <td>150 g</td>
+      <td>150 g</td>
+    </tr><tr>
+      <td>Granulated white sugar</td>
+      <td>198 g</td>
+      <td>201 g <span class="est-tag">(derived)</span></td>
+      <td>220 g</td>
+      <td>220 g</td>
+    </tr><tr>
+      <td>Butter</td>
+      <td>226 g</td>
+      <td>229 g <span class="est-tag">(derived)</span></td>
+      <td>239 g <span class="est-tag">(est.)</span></td>
+      <td>239 g <span class="est-tag">(est.)</span></td>
+    </tr><tr>
+      <td>Milk, fresh</td>
+      <td>227 g</td>
+      <td>230 g <span class="est-tag">(derived)</span></td>
+      <td>240 g <span class="est-tag">(est.)</span></td>
+      <td>240 g <span class="est-tag">(est.)</span></td>
+    </tr><tr>
+      <td>Cocoa powder, unsweetened</td>
+      <td>84 g</td>
+      <td>85 g <span class="est-tag">(derived)</span></td>
+      <td>100 g</td>
+      <td>100 g</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <p class="table-caption">Sources: King Arthur Baking, USDA FoodData Central, and Australian Women’s Weekly. US legal 240 ml values are derived from King Arthur’s US customary weight by volume (× 1.01442). Australian 250 ml values use published Australian Women’s Weekly weights where listed and are marked “est.” when estimated by volume from the US weight.</p>
+      <section class="specimen-section" aria-labelledby="specimen-heading">
+    <h2 id="specimen-heading">Common baking ingredients</h2>
+    <div class="specimen-rail"><a class="specimen-card" href="/flour-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#F5EFE4" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">All-purpose flour</span>
+    <span class="specimen-weights">1 US cup = 120 g · 1 AU cup = 150 g</span>
+  </a><a class="specimen-card" href="/butter-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#F2DA7A" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Butter</span>
+    <span class="specimen-weights">1 US cup = 226 g · 1 AU cup = 239 g est.</span>
+  </a><a class="specimen-card" href="/sugar-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#FAF7F2" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Granulated sugar</span>
+    <span class="specimen-weights">1 US cup = 198 g · 1 AU cup = 220 g</span>
+  </a><a class="specimen-card" href="/brown-sugar-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#B37A48" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Brown sugar</span>
+    <span class="specimen-weights">1 US cup = 213 g · 1 AU cup = 220 g</span>
+  </a><a class="specimen-card" href="/powdered-sugar-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#FCFBF8" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Powdered sugar</span>
+    <span class="specimen-weights">1 US cup = 113 g · 1 AU cup = 160 g</span>
+  </a><a class="specimen-card" href="/oats-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#DFCBA9" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Rolled oats</span>
+    <span class="specimen-weights">1 US cup = 89 g · 1 AU cup = 90 g</span>
+  </a><a class="specimen-card" href="/rice-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#F2EEE5" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Uncooked rice</span>
+    <span class="specimen-weights">1 US cup = 198 g · 1 AU cup = 200 g</span>
+  </a><a class="specimen-card" href="/honey-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#D89328" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Honey</span>
+    <span class="specimen-weights">1 US cup = 336 g · 1 AU cup = 360 g</span>
+  </a><a class="specimen-card" href="/cocoa-powder-cups-to-grams">
+    <svg class="specimen-bowl" viewBox="0 0 64 36" width="44" height="26" aria-hidden="true">
+      <ellipse cx="32" cy="10" rx="22" ry="5" fill="#633D2B" stroke="#4B5258" stroke-width="1.5"/>
+      <path d="M8 10h48l-5.5 16c-1.5 4-5.2 6.5-9.5 6.5H23c-4.3 0-8-2.5-9.5-6.5L8 10z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="6" y1="10" x2="58" y2="10" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 15h32" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <span class="specimen-name">Cocoa powder</span>
+    <span class="specimen-weights">1 US cup = 84 g · 1 AU cup = 100 g</span>
+  </a></div>
+  </section>
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>How does “Scale to a weight I have” work?</h3><p>Pick any weighed row in your recipe—such as 240 g of all-purpose flour—and type the grams you actually have, like 180 g. Taredial divides 180 by 240 to get 0.75× and scales every other ingredient by 0.75×.</p></div><div class="faq-item"><h3>Why do baking powder and salt stay in teaspoons?</h3><p>Small spoon amounts of leaveners and salt vary by grind and brand and are usually measured in spoons on home scales. Taredial scales their spoon amounts proportionally without inventing gram weights.</p></div><div class="faq-item"><h3>Are my pasted recipes uploaded anywhere?</h3><p>No. Parsing, scaling, saving, and share-link encoding run entirely in your browser. Saved recipes stay in your browser’s localStorage.</p></div></div>
+      <h2>Related tools on Taredial</h2>
+      <div class="related-links"><a href="/">Single-ingredient converter</a><a href="/flour-cups-to-grams">Flour cups to grams</a><a href="/butter-cups-to-grams">Butter cups to grams</a><a href="/grams-to-cups">Grams to cups</a></div>
+    </div>
+  </section>
+  </main>
+  <article id="print-card" class="print-card" aria-hidden="true"></article>
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <ul class="footer-links">
+      <li><a href="/about">About</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/recipe-scaler">Recipe scaler</a></li>
+      <li><a href="/australian-cups-to-grams">Australian cups</a></li>
+    </ul>
+    <p class="footer-meta">Taredial — US customary, US legal, UK and Australian baking weights. Runs in your browser.</p>
+  </div>
+</footer>
+  <script defer src="/js/engine.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

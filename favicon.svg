@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#E3D8CB"/>
+  <!-- Stainless mixing bowl -->
+  <path d="M12 15h40l-4.5 11.5c-1.1 2.7-3.7 4.5-6.6 4.5H23.1c-2.9 0-5.5-1.8-6.6-4.5L12 15z" fill="#8E959B" stroke="#4B5258" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="10" y1="15" x2="54" y2="15" stroke="#4B5258" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18 19h28" stroke="#FBF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+  <!-- Pedestal neck -->
+  <rect x="27" y="31" width="10" height="4" fill="#4B5258"/>
+  <!-- Enamel scale housing -->
+  <rect x="13" y="34" width="38" height="23" rx="8" fill="#FBF8F3" stroke="#4B5258" stroke-width="2"/>
+  <!-- Dial bezel and face -->
+  <circle cx="32" cy="45.5" r="8.5" fill="#FBF8F3" stroke="#4B5258" stroke-width="2"/>
+  <circle cx="32" cy="45.5" r="1.8" fill="#2B211C"/>
+  <!-- Swinging red needle -->
+  <line x1="32" y1="45.5" x2="37.2" y2="40.3" stroke="#B42318" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Kiln sienna tare dot -->
+  <circle cx="45.5" cy="51.5" r="2.2" fill="#9A3412"/>
+</svg>
