@@ -326,7 +326,7 @@ button, input, textarea {
 }
 @media (min-width: 900px) {
   .page-head {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
   }
 }
 h1 {
@@ -394,7 +394,7 @@ h1 {
     grid-template-areas:
       "scale controls"
       "scale cta";
-    gap: 16px 28px;
+    gap: 12px 28px;
     align-items: start;
   }
 }
@@ -416,7 +416,7 @@ h1 {
 @media (min-width: 900px) {
   .control-slab {
     margin-top: 0;
-    padding: 18px 20px;
+    padding: 12px 20px;
   }
 }
 .cta-block {
@@ -430,7 +430,7 @@ h1 {
     background: var(--bench-deep);
     border: 1.5px solid var(--bench-line);
     border-radius: var(--radius-lg);
-    padding: 16px 20px;
+    padding: 12px 20px;
     box-shadow: var(--shadow-slab);
   }
 }
@@ -636,7 +636,7 @@ h1 {
 }
 .compare-sys {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   color: var(--kiln-soft);
   font-weight: 500;
@@ -651,7 +651,7 @@ h1 {
 }
 .compare-meta {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   color: var(--sienna);
   font-weight: 700;
@@ -677,6 +677,11 @@ h1 {
 /* Controls inside the stoneware slab */
 .slab-grid {
   gap: 14px;
+}
+@media (min-width: 900px) {
+  .control-slab .slab-grid {
+    gap: 8px;
+  }
 }
 
 .field-group {
@@ -1005,7 +1010,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 14px;
+  gap: 8px 14px;
 }
 .util-link {
   min-height: 44px;

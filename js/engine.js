@@ -351,7 +351,12 @@
   function gramsPerCupInfo(ingredientId, systemId, methodId) {
     const ing = getIngredient(ingredientId);
     const sys = getSystem(systemId);
-    const method = resolveMethod(ingredientId, sys.id, methodId);
+    const requested = (ing.methods || []).find((m) => m.id === methodId);
+    // Packed flour is a US measuring method. Carry it into the US legal cup by volume,
+    // but keep Australian/UK published cups on their fluffed figure and label that method.
+    const method = (requested && requested.id === "packed" && requested.usOnly && sys.id === "legal")
+      ? "packed"
+      : resolveMethod(ingredientId, sys.id, methodId);
     const methodObj = (ing.methods || []).find((m) => m.id === method);
 
     if (methodObj && typeof methodObj.usGrams === "number") {
@@ -548,9 +553,20 @@
     return null;
   }
 
+  function cupWord(amount) {
+    return Number.isFinite(amount) && amount > 1 ? "cups" : "cup";
+  }
+
+  function formatUnitAmount(amount, unit) {
+    const n = Number(amount);
+    if (unit === "cup") return cupWord(n);
+    if (unit === "stick") return n > 1 ? "sticks" : "stick";
+    return unit || "";
+  }
+
   function formatCupsWithFraction(cups) {
     if (!Number.isFinite(cups) || cups <= 0) return "0 cups";
-    const unitWord = Math.abs(cups - 1) < 0.005 ? "cup" : "cups";
+    const unitWord = cupWord(cups);
     const dec = Number(cups.toFixed(2)).toString();
     const frac = nearestFraction(cups);
     if (frac && frac !== dec) {
@@ -837,6 +853,8 @@
     formatGrams,
     formatOunces,
     formatCupsWithFraction,
+    formatUnitAmount,
+    cupWord,
     formatAmountClean,
     parseAmount,
     parseRecipeLine,

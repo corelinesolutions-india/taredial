@@ -1,4 +1,4 @@
-const CACHE_NAME = "taredial-v1-20261227";
+const CACHE_NAME = "taredial-v2-20261227";
 const PRECACHE = [
   "/",
   "/flour-cups-to-grams",

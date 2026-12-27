@@ -583,8 +583,8 @@
         result = E.convertToGrams(state.amount, state.unit, state.ingredientId, state.systemId, state.methodId);
         if (els.readoutGrams) els.readoutGrams.textContent = E.formatGrams(result.grams) + "\u00a0g";
         if (els.readoutOz) els.readoutOz.textContent = E.formatOunces(result.grams) + "\u00a0oz";
-        const unitLabel = state.unit === "cup" ? (state.amount === 1 ? "cup" : "cups")
-          : state.unit === "stick" ? (state.amount === 1 ? "US stick" : "US sticks")
+        const unitLabel = state.unit === "cup" ? E.cupWord(state.amount)
+          : state.unit === "stick" ? (state.amount > 1 ? "US sticks" : "US stick")
           : state.unit;
         if (els.readoutContext) {
           els.readoutContext.textContent = E.formatAmountClean(state.amount) + "\u00a0" + unitLabel + " " + ing.shortName.toLowerCase() + " \u2014 " + sys.name;
@@ -614,18 +614,26 @@
             : E.convertToGrams(state.amount, state.unit, state.ingredientId, sId, state.methodId);
 
           valSpan.textContent = isReverseView
-            ? Number(cRes.cups.toFixed(2)) + "\u00a0cups"
+            ? Number(cRes.cups.toFixed(2)) + "\u00a0" + E.cupWord(cRes.cups)
             : E.formatGrams(cRes.grams) + "\u00a0g";
 
           cell.appendChild(sysSpan);
           cell.appendChild(valSpan);
 
-          if (isSel || cRes.estimated) {
+          const packedCompare = state.methodId === "packed" && (state.ingredientId === "ap-flour" || state.ingredientId === "bread-flour");
+          const methodNote = packedCompare
+            ? ((sId === "us" || sId === "legal") ? "packed" : "fluffed")
+            : "";
+
+          if (isSel || cRes.estimated || methodNote) {
             const meta = document.createElement("span");
             meta.className = "compare-meta" + (cRes.estimated && !isSel ? " compare-est" : "");
-            if (isSel && cRes.estimated) meta.textContent = "Selected \u00b7 est.";
-            else if (isSel) meta.textContent = "Selected";
-            else meta.textContent = "est.";
+            const bits = [];
+            if (isSel) bits.push("Selected");
+            if (methodNote) bits.push(methodNote);
+            if (cRes.estimated) bits.push("est.");
+            else if (packedCompare && sId === "legal" && methodNote === "packed") bits.push("derived");
+            meta.textContent = bits.join(" \u00b7 ");
             cell.appendChild(meta);
           }
 
@@ -774,7 +782,7 @@
           : E.convertToGrams(state.amount, state.unit, state.ingredientId, state.systemId, state.methodId);
         const line = state.unit === "g"
           ? E.formatGrams(res.grams) + " g " + ing.shortName + " = " + res.cupsDisplay + " (" + sys.name + ")"
-          : E.formatAmountClean(state.amount) + " " + state.unit + " " + ing.shortName + " = " + E.formatGrams(res.grams) + " g (" + E.formatOunces(res.grams) + " oz) — " + sys.name;
+          : E.formatAmountClean(state.amount) + " " + (state.unit === "cup" || state.unit === "stick" ? E.formatUnitAmount(state.amount, state.unit) : state.unit) + " " + ing.shortName + " = " + E.formatGrams(res.grams) + " g (" + E.formatOunces(res.grams) + " oz) — " + sys.name;
         const text = line + "\nSource: " + res.sourceLabel + "\nhttps://taredial.vercel.app";
         copyText(text).then(() => setStatus("Copied weights to clipboard."));
       });
@@ -994,7 +1002,7 @@
       return rows.map((r) => {
         if (r.raw && r.notConverted) return r.raw;
         const amt = r.amount ? E.formatAmountClean(r.amount) : "";
-        const u = r.unit ? " " + r.unit + (r.unit === "cup" && r.amount !== 1 ? "s" : "") : "";
+        const u = r.unit ? " " + (r.unit === "cup" ? E.cupWord(r.amount) : r.unit) : "";
         return (amt + u + " " + (r.name || "")).trim();
       }).join("\n");
     }
@@ -1085,12 +1093,12 @@
 
           const tdOrig = document.createElement("td");
           tdOrig.textContent = ev.amount
-            ? E.formatAmountClean(ev.amount) + (ev.unit ? "\u00a0" + ev.unit : "")
+            ? E.formatAmountClean(ev.amount) + (ev.unit ? "\u00a0" + (ev.unit === "cup" ? E.cupWord(ev.amount) : ev.unit) : "")
             : "\u2014";
 
           const tdScaled = document.createElement("td");
           tdScaled.textContent = ev.scaledAmount
-            ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? "\u00a0" + ev.unit : "")
+            ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? "\u00a0" + (ev.unit === "cup" ? E.cupWord(ev.scaledAmount) : ev.unit) : "")
             : "\u2014";
 
           const tdGrams = document.createElement("td");
@@ -1113,8 +1121,8 @@
       // Populate print-only kitchen card
       if (els.printCard) {
         const rowsHtml = evaluated.map((ev) => {
-          const orig = ev.amount ? E.formatAmountClean(ev.amount) + (ev.unit ? "\u00a0" + ev.unit : "") : "\u2014";
-          const sc = ev.scaledAmount ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? "\u00a0" + ev.unit : "") : "\u2014";
+          const orig = ev.amount ? E.formatAmountClean(ev.amount) + (ev.unit ? "\u00a0" + (ev.unit === "cup" ? E.cupWord(ev.amount) : ev.unit) : "") : "\u2014";
+          const sc = ev.scaledAmount ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? "\u00a0" + (ev.unit === "cup" ? E.cupWord(ev.scaledAmount) : ev.unit) : "") : "\u2014";
           const g = ev.scaledGrams !== null ? E.formatGrams(ev.scaledGrams) + "\u00a0g" : (ev.keepInSpoons ? "Kept in spoons" : "Not converted");
           return "<tr><td>" + escapeHtml(ev.name) + "</td><td>" + escapeHtml(orig) + "</td><td>" + escapeHtml(sc) + "</td><td><strong>" + escapeHtml(g) + "</strong></td></tr>";
         }).join("");
@@ -1247,7 +1255,7 @@
         const lines = [
           state.title + " (Scaled " + Number(state.factor.toFixed(2)) + "\u00d7, " + sys.name + ")",
           ...evaluated.map((ev) => {
-            const sc = ev.scaledAmount ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? " " + ev.unit : "") : "";
+            const sc = ev.scaledAmount ? E.formatAmountClean(ev.scaledAmount) + (ev.unit ? " " + (ev.unit === "cup" ? E.cupWord(ev.scaledAmount) : ev.unit) : "") : "";
             const g = ev.scaledGrams !== null ? " = " + E.formatGrams(ev.scaledGrams) + " g" : "";
             return "- " + (sc ? sc + " " : "") + ev.name + g;
           }),
